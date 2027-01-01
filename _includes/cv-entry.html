@@ -1,0 +1,9 @@
+<div class="entry">
+  <p class="entry__when">{{ include.item.dates }}<br>{{ include.item.place }}</p>
+  <div>
+    <h3>{{ include.item.org }}</h3>
+    <p class="entry__role">{{ include.item.role }}</p>
+    {% if include.item.with %}<p class="meta">{{ include.item.with_label }}: {{ include.item.with }}</p>{% endif %}
+    {% if include.item.points %}<ul>{% for point in include.item.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</div>

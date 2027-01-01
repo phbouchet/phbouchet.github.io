@@ -1,0 +1,31 @@
+---
+layout: archive
+title: "Curriculum Vitae"
+description: "Research and industry experience, education and publications of Philippe Bouchet."
+permalink: /cv/
+redirect_from:
+  - /resume
+---
+<p><a href="{{ '/files/Philippe_Bouchet_CV.pdf' | relative_url }}">Download the PDF version</a></p>
+
+<section>
+  <h2>Education</h2>
+  {% for item in site.data.cv.education %}{% include cv-entry.html item=item %}{% endfor %}
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <ul class="papers">
+    {% for item in site.publications reversed %}{% include publication.html item=item %}{% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Research experience</h2>
+  {% for item in site.data.cv.research %}{% include cv-entry.html item=item %}{% endfor %}
+</section>
+
+<section>
+  <h2>Industry experience</h2>
+  {% for item in site.data.cv.industry %}{% include cv-entry.html item=item %}{% endfor %}
+</section>

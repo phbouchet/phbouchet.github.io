@@ -1,0 +1,72 @@
+# Everything on the CV page comes from this file.
+research:
+  - org: "École Normale Supérieure - PSL"
+    role: "Researcher (Ph.D. from 2027), Computational Bioimaging Group"
+    dates: "Mar. 2026 – Present"
+    place: "Paris, France"
+    with_label: "Advisor"
+    with: '<a href="https://scholar.google.com/citations?user=hE2StEAAAAAJ">Dr. Auguste Genovesio</a>'
+    points:
+      - "Improved detection of malaria cases missed by microscopy, using self-supervised pre-training (DINOv3)."
+      - "Built a pipeline measuring 989 features on each of 138K red blood cells, using Cellpose-SAM and CellProfiler."
+      - "Identified 24 cell features that track parasite load (up to ρ = 0.74), validated by permutation tests on 124 slides."
+      - "Developed an interpretability method showing which cells and image patches drive each Vision Transformer prediction."
+  - org: "Lunit Inc."
+    role: "AI Research Intern, Cancer Screening Group"
+    dates: "Aug. 2024 – Feb. 2025"
+    place: "Seoul, South Korea"
+    with_label: "Supervisors"
+    with: '<a href="https://scholar.google.com/citations?user=_ofw7R4AAAAJ">Dr. Thijs Kooi</a>, <a href="https://whatzupsup.github.io/">Dr. Hyungseob Shin</a>'
+    points:
+      - "Led research on breast cancer risk prediction from mammograms, gaining <span class='nb'>2–3%</span> AUC with contrastive learning."
+      - "Simplified training to a single stage with a semi-supervised method aligning labeled and unlabeled embeddings."
+      - "Audited the full mammography dataset; labeling and distribution findings directly informed the model design."
+  - org: "Siemens Healthineers Inc."
+    role: "AI Research Intern, Cardiovascular Team"
+    dates: "Feb. 2023 – Feb. 2024"
+    place: "Princeton, United States"
+    with_label: "Supervisor"
+    with: '<a href="https://scholar.google.com/citations?user=SFFdA1MAAAAJ&amp;hl=en">Dr. Puneet Sharma</a>'
+    points:
+      - "Designed a self-supervised ViT pre-training strategy for multi-modal cardiac imaging (CT, MRI, ultrasound) in PyTorch."
+      - "Uncovered 5% previously undetected label errors in a cardiac landmark dataset with a new consistency metric."
+      - "Developed a sparse 3D segmentation method for the left atrium to support cardiac ablation planning."
+  - org: "EPITA - LRE Laboratory"
+    role: "Graduate Research Assistant"
+    dates: "Mar. 2022 – Feb. 2023"
+    place: "Paris, France"
+    with_label: "Advisors"
+    with: '<a href="https://scholar.google.com/citations?user=vey3EPkAAAAJ&amp;hl=en">Prof. Edwin Carlinet</a>, <a href="https://scholar.google.com/citations?user=hU-3BxkAAAAJ&amp;hl=en">Prof. Nicolas Boutry</a>'
+    points:
+      - "Proposed a cascaded U-Net for multi-label glioma segmentation, with 93.7% whole-tumor Dice on BraTS African data."
+      - "Collaborated with GE HealthCare on medical image annotation, introducing a method based on morphological max-trees."
+
+industry:
+  - org: "DentalMonitoring"
+    role: "Machine Learning Engineer"
+    dates: "Jul. 2025 – Feb. 2026"
+    place: "Paris, France"
+    points:
+      - "Designed and optimized lightweight classification networks in TensorFlow for mobile deployment, under real-world inference constraints on consumer devices."
+      - "Developed efficient architectures for on-device inference, balancing accuracy against latency and memory footprint."
+      - "Ran clinical performance evaluation of deployed models, bridging research outcomes with product-level requirements."
+  - org: "Corsair Gaming Inc."
+    role: "Embedded Software Engineer Intern"
+    dates: "Sep. 2021 – Feb. 2022"
+    place: "Munich, Germany"
+    points:
+      - "Accelerated user input and event handling on StreamDeck hardware using efficient multi-threading in C++."
+      - "Ported OS-dependent build systems to modern CMake, enabling seamless cross-platform development across the team."
+      - "Established coding standards and best practices, and authored detailed StreamDeck API documentation."
+
+education:
+  - org: "École Normale Supérieure - PSL"
+    role: "Ph.D. in Computational Biology (in progress)"
+    dates: "2027 – Present"
+    place: "Paris, France"
+    with_label: "Advisor"
+    with: '<a href="https://scholar.google.com/citations?user=hE2StEAAAAAJ">Dr. Auguste Genovesio</a>'
+  - org: "EPITA, School of Engineering and Computer Science"
+    role: "Diplôme d'Ingénieur (joint B.S. / M.S. degree), Computer Science"
+    dates: "2018 – 2023"
+    place: "Paris, France"

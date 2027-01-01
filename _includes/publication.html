@@ -1,0 +1,1 @@
+<li>{{ include.item.authors }}. <a href="{{ include.item.url | relative_url }}">{{ include.item.title }}</a>. <cite>{{ include.item.venue }}</cite>, {{ include.item.reference }}.{% if include.item.paperurl %} [<a href="{{ include.item.paperurl }}">DOI</a>]{% endif %}{% if include.full %}<p>{{ include.item.excerpt | strip_html }}</p>{% endif %}</li>

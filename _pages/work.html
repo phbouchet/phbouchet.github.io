@@ -1,0 +1,21 @@
+---
+layout: archive
+title: "My work"
+description: "Research projects by Philippe Bouchet."
+permalink: /work/
+---
+<ul class="projects">
+  {% assign projects = site.projects | sort: "order" %}
+  {% for item in projects %}
+  <li>
+    <a href="{{ item.url | relative_url }}">
+      {% if item.thumb %}<img src="{{ item.thumb | relative_url }}" width="284" height="283" alt="{{ item.thumb_alt }}">{% endif %}
+      <div>
+        <h2>{{ item.title }}</h2>
+        <p class="meta">{{ item.place }}, {{ item.dates }}</p>
+        <p>{{ item.summary }}</p>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

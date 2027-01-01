@@ -1,0 +1,64 @@
+---
+# One file in _projects/ = one entry on the "My work" page.
+title: "Detecting submicroscopic malaria"
+order: 1
+dates: "2026 – Present"
+place: "École Normale Supérieure - PSL"
+summary: "Can we tell that someone has malaria from a blood smear with no visible parasite? And if so, what gives it away in the red blood cells?"
+thumb: "/images/research/malaria-thumb.png"
+thumb_alt: "An uninfected red blood cell from a slide with malaria, with a pale center"
+permalink: /work/submicroscopic-malaria/
+---
+{% assign paper = "https://doi.org/10.1186/s12936-026-06047-z" %}
+<h2>The problem</h2>
+<p>To diagnose malaria, someone usually looks at a blood smear under a microscope and searches for parasites. It is cheap and it works in the field, but compared with qPCR it can miss up to half of infected people (<a href="{{ paper }}">Bourriez et al., 2026</a>), who can still transmit the disease. We sort slides into three groups:</p>
+<dl>
+  <dt>Micro</dt>
+  <dd>Microscopic: you can see parasites on the slide.</dd>
+  <dt>Submicro</dt>
+  <dd>Submicroscopic: you can't see any, but the qPCR is positive.</dd>
+  <dt>Negative</dt>
+  <dd>No visible parasites, and the qPCR is negative too.</dd>
+</dl>
+<p>Micro vs. negative is mostly a matter of finding the parasites. Submicro vs. negative is the hard one, and it's the one I work on. The two kinds of slides look the same to us, and we only know which is which from the qPCR. If there is a signal in the image, it has to be in the red blood cells, and we don't know in advance what it looks like.</p>
+
+<h2>Previous work at the lab</h2>
+<p>Nicolas Bourriez, Saranga Kingkor Mahanta and colleagues looked at this question before I joined, in <a href="{{ paper }}">Detection of malaria infection from parasite-free blood smears</a> (<cite>Malaria Journal</cite> 25:362, 2026). They took smartphone images of 632 slides from a field study in Benin, all without visible parasites and half of them qPCR-positive. Their models predicted the qPCR result with 62.0% accuracy and 67.2% sensitivity (4-fold cross-validation), so there does seem to be something to detect. With a generative model, they also saw that cells from infected samples were slightly rounder, with a more pronounced central pallor. This could be because an infection also affects the cells that don't contain a parasite.</p>
+
+<h2>Which cell features follow parasitemia?</h2>
+<p>Parasitemia is the number of parasites per microliter of blood. My reasoning was that if an infection changes uninfected cells too, the change should be easier to see on slides with a high parasitemia.</p>
+<p>I used a public dataset from the U.S. National Library of Medicine (NLM), where each cell is annotated as parasitized or uninfected. I segmented 138,056 cells with Cellpose-SAM, measured 989 features per cell with CellProfiler, and averaged them over each slide. Then I checked which ones correlate with parasitemia on the 124 slides that have parasites.</p>
+<p>With all the cells, 24 features correlate more than we would expect by chance. Granularity comes first (ρ = 0.74), but that is mostly because it detects the parasites: they absorb green light once stained, so they show up as small spots.</p>
+<figure>
+  <a href="{{ '/images/research/granularity.png' | relative_url }}"><img src="{{ '/images/research/granularity.png' | relative_url }}" width="1811" height="636" loading="lazy" alt="Six red blood cells ordered by increasing granularity, with the inverted green channel below each. The two cells with the highest values contain visible parasites, which appear as bright spots."></a>
+  <figcaption><b>Figure 1.</b> Granularity in the inverted green channel, from low (left) to high (right). Top: cells with their segmentation outline. Bottom: inverted green channel. At the high end, the parasites stand out as bright spots. Images: NLM dataset.</figcaption>
+</figure>
+<p>With only the uninfected cells, the correlations drop a lot. The top features are about how the stain is distributed inside the cell (ρ = −0.27) and the shape of its outline (ρ = 0.24). That is close to what Nicolas and Saranga reported, which is encouraging, but shuffling the slides at random can give correlations up to about 0.32. So for now I can't say that this signal is real.</p>
+<figure>
+  <a href="{{ '/images/research/blue-radial.png' | relative_url }}"><img src="{{ '/images/research/blue-radial.png' | relative_url }}" width="1811" height="636" loading="lazy" alt="Six uninfected red blood cells ordered by the share of blue intensity in their middle ring, with the blue channel below each and the ring outlined in orange."></a>
+  <figcaption><b>Figure 2.</b> Share of blue intensity in the middle ring (orange) of uninfected cells, from low (left) to high (right). Top: cells with their segmentation outline. Bottom: blue channel. Images: NLM dataset.</figcaption>
+</figure>
+
+<h2>Predicting parasitemia from uninfected cells</h2>
+<p>I also tried to predict the parasitemia of a slide directly, by training a small MLP on 300 of its uninfected cells. I compared the CellProfiler features with embeddings from DINOv3, two fine-tuned versions of it, and RedDino.</p>
+<p>The problem with image encoders is that they also see what is around the cell. To control for that, I gave them different versions of each image:</p>
+<dl>
+  <dt>Cell filled</dt>
+  <dd>Everything outside the cell is filled with the background color.</dd>
+  <dt>Tokens dropped</dt>
+  <dd>The encoder only gets the patches that overlap the cell.</dd>
+  <dt>Background only</dt>
+  <dd>The cell is erased and the rest stays, including the neighboring cells.</dd>
+</dl>
+<p>For the first two, I used either the CLS token or the average of the patch tokens (pool).</p>
+<figure>
+  <a href="{{ '/images/research/input-views.png' | relative_url }}"><img src="{{ '/images/research/input-views.png' | relative_url }}" width="1106" height="465" loading="lazy" alt="A parasitized cell and an uninfected cell, each shown as the original image, its segmentation mask, the cell on a uniform background, the background with the cell painted over, and the image patches that overlap the cell."></a>
+  <figcaption><b>Figure 3.</b> Inputs given to the encoders, for a parasitized cell (top) and an uninfected cell (bottom). From left to right: original image, segmentation mask, cell filled, background only, and tokens kept, with the dropped tokens in dark. Images: NLM dataset.</figcaption>
+</figure>
+<p>Scoring each cell separately, or averaging the CellProfiler features over the slide, doesn't work: the error is about the same as always predicting the mean (MAE of 0.50, in log<sub>10</sub>). Taking the maximum of each feature over the slide works better, with an MAE of 0.43 ± 0.05. Among the methods that only look at the cell, this is the best one, just ahead of DINOv3 with cell filled and pool (0.45 ± 0.05). My guess is that a few unusual cells matter more than the average cell, and averaging hides them.</p>
+<figure>
+  <a href="{{ '/images/research/parasitemia-mae.png' | relative_url }}"><img src="{{ '/images/research/parasitemia-mae.png' | relative_url }}" width="1790" height="517" loading="lazy" alt="Bar chart of the error when predicting parasitemia from uninfected cells. Among methods that see only the cells, the maximum of CellProfiler features has the lowest error, 0.43. Models that see the background have lower errors."></a>
+  <figcaption><b>Figure 4.</b> Error when predicting parasitemia from uninfected cells (mean ± standard deviation over 5 folds, lower is better). Dashed line: always predicting the mean. “Full patch” is the original image. Data: NLM dataset.</figcaption>
+</figure>
+<p>The difference between 0.43 and 0.45 is small compared with the variation between folds, so I wouldn't read too much into it. The encoders also do better when they can see around the cell, even if the cell itself is erased. Some of that may come from the neighboring cells, and I still need to look into it. When parasitized cells are included, deep learning is clearly better (0.22 vs. 0.29), which makes sense since the parasites are visible.</p>
+<p>Next, I want to compare these cells with cells from negative slides, and see if the features help with submicro vs. negative classification.</p>

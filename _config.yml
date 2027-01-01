@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Home"
+title                    : "Philippe Bouchet"
 title_separator          : "-"
 name                     : &name "Philippe Bouchet"
-description              : &description "personal description"
+description              : &description "Philippe Bouchet is a Ph.D. student at the École Normale Supérieure in Paris, working on self-supervised learning for medical and biological imaging."
 url                      : https://phbouchet.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "phbouchet/phbouchet.github.io"
@@ -24,9 +24,9 @@ author:
   avatar           : "profile.jpg"
   name             : "Philippe Bouchet"
   pronouns         : #"he/him"
-  bio              : "Deep Learning Research Engineer @ ENS Ulm."
+  bio              : "Ph.D. student in computational biology at ENS."
   location         : "Paris, France"
-  employer         : "Ecole Normale Superieure"
+  employer         : "École Normale Supérieure - PSL"
   uri              : # URL
   email            : "philippe.bouchet@ens.psl.eu"
 
@@ -210,13 +210,10 @@ kramdown:
 
 # These settings control the types of collections used by the template
 collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
   publications:
     output: true
     permalink: /:collection/:path/
-  portfolio:
+  projects:
     output: true
     permalink: /:collection/:path/
   talks:
@@ -244,15 +241,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
   # _publications
   - scope:
       path: ""
@@ -265,9 +253,9 @@ defaults:
   # _portfolio
   - scope:
       path: ""
-      type: portfolio
+      type: projects
     values:
-      layout: single
+      layout: project
       author_profile: true
       share: true
       comment: true

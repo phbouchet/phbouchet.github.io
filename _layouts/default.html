@@ -1,31 +1,44 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.url == "/" %}{% assign head_title = site.title %}{% else %}{% assign head_title = page.title | append: " | " | append: site.title %}{% endif %}
+  {% assign head_description = page.description | default: site.description | strip_html | strip_newlines | escape_once %}
+  <title>{{ head_title | escape_once }}</title>
+  <meta name="description" content="{{ head_description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ head_title | escape_once }}">
+  <meta property="og:description" content="{{ head_description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/profile.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="side">
+      <img src="{{ '/images/profile.jpg' | relative_url }}" width="1654" height="1572" alt="Philippe Bouchet">
+      <div>
+        {% if page.url == "/" %}<h1 class="side__name">{{ site.title }}</h1>{% else %}<p class="side__name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
+        <p class="side__role">Ph.D. student in Computational Biology, <a href="https://www.ibens.bio.ens.psl.eu/spip.php?article135">IBENS</a>, École Normale Supérieure - PSL</p>
+      </div>
+      <nav aria-label="Main">
+        {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif link.url != "/" and page.url contains link.url %} aria-current="true"{% endif %}>{{ link.title }}</a>{% endfor %}
+      </nav>
+      <ul class="side__links">
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        <li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>
+      </ul>
+    </header>
+    <main id="content">
+{{ content }}
+    </main>
+  </div>
+</body>
 </html>
