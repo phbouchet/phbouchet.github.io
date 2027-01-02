@@ -7,7 +7,7 @@ research:
     with_label: "Advisor"
     with: '<a href="https://scholar.google.com/citations?user=hE2StEAAAAAJ">Dr. Auguste Genovesio</a>'
     points:
-      - "Improved detection of malaria cases missed by microscopy, using self-supervised pre-training (DINOv3)."
+      - "Improved AUC from 0.67 to 0.70 on malaria cases missed by microscopy, using self-supervised pre-training (DINOv3)."
       - "Built a pipeline measuring 989 features on each of 138K red blood cells, using Cellpose-SAM and CellProfiler."
       - "Identified 24 cell features that track parasite load (up to ρ = 0.74), validated by permutation tests on 124 slides."
       - "Developed an interpretability method showing which cells and image patches drive each Vision Transformer prediction."
